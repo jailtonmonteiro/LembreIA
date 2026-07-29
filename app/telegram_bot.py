@@ -3,11 +3,9 @@ import json
 from telegram import Update
 from telegram.ext import Application, CommandHandler, MessageHandler, filters, ContextTypes
 from app.gemini_ia import ExtratorIA
-from dotenv import load_dotenv
 
 class BotAgenda:
     def __init__(self):
-        load_dotenv()
         token = os.getenv("TELEGRAM_TOKEN")
         if not token:
             raise ValueError("TELEGRAM_TOKEN não encontrado no .env")
@@ -24,7 +22,7 @@ class BotAgenda:
         await update.message.reply_text("O que vamos agendar hoje?")
 
     async def processar_mensagem(self, update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-        mensagem_espera = await update.message.reply_text("Processando... 🧠")
+        mensagem_espera = await update.message.reply_text("Processando informação... 🧠")
         
         try:
             # Chama o método da classe ExtratorIA
