@@ -1,0 +1,12 @@
+# Arquivo de Variáveis de Ambiente
+.env
+
+# Ambiente Virtual
+.venv/
+
+# Arquivos de cache gerados pelo Python
+__pycache__/
+*.pyc
+
+# Arquivo de Credenciais
+credentials.json
