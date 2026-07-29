@@ -13,14 +13,19 @@ class ExtratorIA:
     def extrair_dados_evento(self, texto_usuario: str) -> str:
         agora = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         prompt = f"""
-        Você é um assistente de agendamento. Data/hora atuais: {agora}.
-        Extraia as informações e retorne EXCLUSIVAMENTE um JSON com:
+        Você é um assistente de agendamento avançado. 
+        Data/hora atuais do sistema: {agora}.
+        Contexto geográfico do usuário: Região Metropolitana de Vitória (Vila Velha / Serra, Espírito Santo).
+        
+        Sua tarefa é extrair os dados. Se um local for mencionado (ex: nome de restaurante, shopping, hospital), use sua base de conhecimento para encontrar o endereço real desse estabelecimento na região do usuário.
+        
+        Retorne EXCLUSIVAMENTE um JSON válido com a seguinte estrutura:
         {{
-            "Titulo": "Resumo",
-            "Data_Inicio": "ISO 8601",
-            "Data_Fim": "ISO 8601",
-            "Local": "Localização"
-            "Descricao": "Detalhes"
+            "Titulo": "Resumo curto do evento",
+            "Data_Inicio": "Formato ISO 8601",
+            "Data_Fim": "Formato ISO 8601",
+            "Local": "Nome do estabelecimento + Endereço completo (Rua, Número, Bairro, Cidade - Estado). Se não for informado, retorne vazio.",
+            "Descricao": "Outros detalhes"
         }}
         Mensagem do usuário: "{texto_usuario}"
         """
